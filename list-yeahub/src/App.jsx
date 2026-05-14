@@ -15,9 +15,9 @@ function App() {
   const [currentPage, setCurrentPage] = useState(1);
   const [specializations, setSpecializations] = useState([]);
   const [selectedSpecializations, setSelectedSpecializations] =
-    useState("BASE"); // по умолчанию я поставил ID React Frontend Developer
-  const [skills, setSkills] = useState([]); // суда попадают все
-  const [selectedSkill, setSelectedSkill] = useState("ALL"); // **
+    useState("BASE");
+  const [skills, setSkills] = useState([]);
+  const [selectedSkill, setSelectedSkill] = useState("ALL");
   const [totalPages, setTotalPages] = useState(1);
   const [activeSkill, setActiveSkill] = useState([]);
   const [activeSpecializations, setActiveSpecializations] = useState(11);
@@ -65,7 +65,7 @@ function App() {
     selectedSkill,
     debouncedKeywords,
     complexity,
-    currentRating
+    currentRating,
   ]);
 
   useEffect(() => {
@@ -94,7 +94,6 @@ function App() {
             selectedSpecializations === "BASE" ? 11 : selectedSpecializations,
         });
         // id название и картинка Skills
-        console.log(response);
         const skillsArray = response.data.map((e) => ({
           title: e.title,
           id: e.id,
@@ -111,54 +110,70 @@ function App() {
 
   // функция отвечающая за установку значений при клике на категорию
   function handleFilter(type, id, title, item) {
-    if (type === "specialization") {
-      if (activeSpecializations === id) {
-        setSelectedSpecializations("BASE"); // по умолчанию стоит ID 11 React Frontend Developer
-        setActiveSpecializations(11); // при повторном клике фокус будет на React Frontend Developer
-        setCurrentPageName("React Frontend Developer");
-      } else {
-        setSelectedSpecializations(id);
-        setActiveSpecializations(id);
-        setCurrentPageName(title);
-      }
-    }
+    switch (type) {
+      case "specialization":
+        specializationFilter(id, title);
+        break;
 
-    if (type === "skill") {
-      if (activeSkill === id) {
-        setSelectedSkill("ALL");
-        setActiveSkill(null);
-      } else {
-        setSelectedSkill(id);
-        setActiveSkill(id);
-      }
-    }
+      case "skill":
+        skillFilter(id);
+        break;
 
-    if (type === "complexity") {
-      const complexityId = Number(id);
+      case "complexity":
+        complexityFilter(id);
+        break;
 
-      if (activeComplexity === complexityId) {
-        setComplexity("ALL");
-        setActiveComplexity(null);
-      } else {
-        setComplexity(complexityId);
-        setActiveComplexity(complexityId);
-      }
-    }
-
-    if (type === "rating") {
-      const ratingId = Number(id);
-
-      if (activeRating === ratingId) {
-        setCurrentRating("ALL");
-        setActiveRating(null);
-      } else {
-        setCurrentRating(item.value);
-        setActiveRating(ratingId);
-        console.log(currentRating)
-      }
+      case "rating":
+        ratingFilter(id, item);
+        break;
     }
   }
 
+  function specializationFilter(id, title) {
+    if (activeSpecializations === id) {
+      setSelectedSpecializations("BASE"); // по умолчанию стоит ID 11 React Frontend Developer
+      setActiveSpecializations(11); // при повторном клике фокус будет на React Frontend Developer
+      setCurrentPageName("React Frontend Developer");
+    } else {
+      setSelectedSpecializations(id);
+      setActiveSpecializations(id);
+      setCurrentPageName(title);
+    }
+  }
+
+  function skillFilter(id) {
+    if (activeSkill === id) {
+      setSelectedSkill("ALL");
+      setActiveSkill(null);
+    } else {
+      setSelectedSkill(id);
+      setActiveSkill(id);
+    }
+  }
+
+  function complexityFilter(id) {
+    const complexityId = Number(id);
+
+    if (activeComplexity === complexityId) {
+      setComplexity("ALL");
+      setActiveComplexity(null);
+    } else {
+      setComplexity(complexityId);
+      setActiveComplexity(complexityId);
+    }
+  }
+
+  function ratingFilter(id, item) {
+    const ratingId = Number(id);
+
+    if (activeRating === ratingId) {
+      setCurrentRating("ALL");
+      setActiveRating(null);
+    } else {
+      setCurrentRating(item.value);
+      setActiveRating(ratingId);
+    }
+  }
 
   return (
     <div className="content">
