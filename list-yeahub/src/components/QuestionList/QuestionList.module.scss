@@ -1,0 +1,38 @@
+.questionsTitleBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.4rem;
+}
+
+.filterBarButton {
+  display: none;
+}
+
+.questionsTitle {
+  color: var(--black-900);
+  font-size: clamp(2rem, 1.867rem + 0.37vw, 2.4rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.questionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem 0;
+  margin-bottom: 4rem;
+}
+
+.paginationContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1000px) {
+  .questionsTitleBox {
+    .filterBarButton {
+      display: block;
+    }
+  }
+}

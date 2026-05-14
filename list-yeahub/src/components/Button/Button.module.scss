@@ -1,0 +1,23 @@
+.button {
+  display: inline-block;
+}
+
+.base {
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--purple-700);
+}
+
+.fill {
+  font-size: 1.8rem;
+  background: var(--purple-700);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 1.2rem 2.8rem;
+  max-height: 48px;
+
+  &:hover {
+    background: var(--purple-800);
+    transition: background 0.2s ease;
+  }
+}

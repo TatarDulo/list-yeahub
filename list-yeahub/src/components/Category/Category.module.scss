@@ -1,0 +1,48 @@
+.categoryTitle {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--black-700);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.categoryList {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 312px;
+  gap: 12px 8px;
+  margin-bottom: 8px;
+}
+
+.categoryItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--black-200);
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--black-800);
+  transition: all 0.1s;
+
+  &:hover {
+    border: 1px solid transparent;
+    background-color: var(--purple-700);
+    color: white;
+  }
+
+  &.categoryItemActive {
+    border: 1px solid var(--purple-700);
+  }
+}
+
+.categoryButton {
+  font-size: 1.4rem;
+  color: var(--purple-800);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

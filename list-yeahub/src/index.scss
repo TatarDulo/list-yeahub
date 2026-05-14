@@ -1,0 +1,59 @@
+:root {
+  --brand: #53f;
+  --bg: #f8f8f8;
+  --footer-bog: #18003e;
+  --yellow: #fffcf2;
+  --purple-900: #400799;
+  --purple-800: #5509cc;
+  --purple-700: #6a0bff;
+  --purple-600: #883cff;
+  --purple-50: #fdf4ff;
+  --black-900: #191919;
+  --black-800: #303030;
+  --black-700: #474747;
+  --black-400: #8c8c8c;
+  --black-300: #a3a3a3;
+  --black-200: #BABABA;
+  --color-green-700: #26a95f;
+  --white: #ffffff;
+
+  --font-family: "Manrope", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: var(--black-700);
+  background: var(--bg);
+}

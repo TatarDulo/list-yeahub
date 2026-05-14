@@ -1,0 +1,49 @@
+.filterBar {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  background-color: white;
+  padding: 2.4rem;
+  flex: 1;
+  max-width: 336px;
+  border-radius: 24px;
+
+  &.filterBarOpen {
+    display: flex;
+    position: absolute;
+    right: 0;
+    height: 100%;
+    top: 0;
+  }
+}
+
+.filterMobile {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.filterBarClose {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .filterBar {
+    display: none;
+    border-radius: 0;
+  }
+  .filterBarClose {
+    display: block;
+  }
+}
+
+@media (max-width: 500px) {
+  .filterBar {
+    display: none;
+
+    &.filterBarOpen {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}

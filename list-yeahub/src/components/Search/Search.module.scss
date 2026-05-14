@@ -1,0 +1,23 @@
+.searchContainer {
+  display: flex;
+  align-items: center;
+  gap: 0 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 68px;
+  height: 48px;
+  padding-inline: 2.4rem;
+}
+
+.searchInput {
+  flex-grow: 1;
+  outline: none;
+  border: none;
+  line-height: 1.2;
+  height: 100%;
+  font-weight: 400;
+  font-size: 1.6rem;
+
+  &::placeholder {
+    color: var(--black-300);
+  }
+}

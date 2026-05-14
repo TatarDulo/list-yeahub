@@ -1,0 +1,112 @@
+.header {
+  background: var(--white);
+  margin-bottom: 4rem;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.menu {
+  position: relative;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0 2rem;
+}
+
+.list {
+  display: flex;
+  gap: 1rem;
+}
+
+.item {
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.1s ease;
+
+  &:hover {
+    background-color: #f8f8f8;
+    color: var(--purple-800);
+  }
+}
+
+.link {
+  display: inline-block;
+  width: 100%;
+  line-height: 1.5;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 0 0.5rem;
+  font-size: 1.6rem;
+
+  &.menuButtonActive {
+
+    img {
+      transform: rotate(-180deg);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0 2.6rem;
+}
+
+.burgerBtn {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+
+  .header {
+    margin-bottom: 2.4rem;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .burgerBtn {
+    display: block;
+  }
+
+  .list {
+    display: none;
+    position: absolute;
+    top: 5rem;
+    flex-direction: column;
+    background-color: var(--white);
+    min-width: 200px;
+
+    &.listActive {
+      display: flex;
+    }
+  }
+
+  .item {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+}
+
+@media (max-width: 500px) {
+  .header {
+    margin-bottom: 2rem;
+  }
+}
