@@ -12,6 +12,7 @@ function FilterBar({
   toggleOpenFilterBar,
   keywords,
   setKeywords,
+  activeComplexity
 }) {
   
 
@@ -77,7 +78,7 @@ function FilterBar({
         content={[1, 2, 3, 4, 5]}
         handleFilter={handleFilter}
         type="complexity"
-        activeItems={activeSkill}
+        activeItems={activeComplexity}
       />
 
       <Category

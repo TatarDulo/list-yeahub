@@ -13,15 +13,20 @@ function App() {
   const [questions, setQuestions] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [specializations, setSpecializations] = useState([]);
-  const [selectedSpecializations, setSelectedSpecializations] = useState("BASE"); // по умолчанию я поставил ID React Frontend Developer
+  const [selectedSpecializations, setSelectedSpecializations] =
+    useState("BASE"); // по умолчанию я поставил ID React Frontend Developer
   const [skills, setSkills] = useState([]); // суда попадают все
   const [selectedSkill, setSelectedSkill] = useState("ALL"); // **
   const [totalPages, setTotalPages] = useState(1);
   const [activeSkill, setActiveSkill] = useState([]);
   const [activeSpecializations, setActiveSpecializations] = useState(11);
-  const [currentPageName, setCurrentPageName] = useState("React Frontend Developer ");
+  const [currentPageName, setCurrentPageName] = useState(
+    "React Frontend Developer ",
+  );
   const [openFilterBar, toggleOpenFilterBar] = useToggle(false);
   const [keywords, setKeywords] = useState("");
+  const [complexity, setComplexity] = useState("ALL");
+  const [activeComplexity, setActiveComplexity] = useState(null);
   const debouncedKeywords = useDebouce(keywords, 1200);
 
   useEffect(() => {
@@ -35,6 +40,7 @@ function App() {
             selectedSpecializations === "BASE" ? 11 : selectedSpecializations,
           skills: selectedSkill === "ALL" ? null : selectedSkill,
           keywords: debouncedKeywords,
+          complexity: complexity === "ALL" ? null : complexity,
         });
         // ложим список вопрсов в setQuestions и устанавливаем максимальное кол-во page
         const total = response.total;
@@ -49,18 +55,24 @@ function App() {
     };
 
     fetchQuestions();
-  }, [currentPage, selectedSpecializations, selectedSkill, debouncedKeywords]);
+  }, [
+    currentPage,
+    selectedSpecializations,
+    selectedSkill,
+    debouncedKeywords,
+    complexity,
+  ]);
 
   useEffect(() => {
     const fetchSpecializations = async () => {
       try {
         const response = await getSpecializations();
-        // id название Specialization 
+        // id название Specialization
         const specializationsArray = response.data.map((e) => ({
           title: e.title,
           id: e.id,
         }));
-        setSpecializations([...specializationsArray]); 
+        setSpecializations([...specializationsArray]);
       } catch (error) {
         console.log(error);
       }
@@ -72,13 +84,16 @@ function App() {
   useEffect(() => {
     const fetchSkills = async () => {
       try {
-        const response = await getSkills({specializations: selectedSpecializations === "BASE" ? 11 : selectedSpecializations});
+        const response = await getSkills({
+          specializations:
+            selectedSpecializations === "BASE" ? 11 : selectedSpecializations,
+        });
         // id название и картинка Skills
-        console.log(response)
+        console.log(response);
         const skillsArray = response.data.map((e) => ({
           title: e.title,
           id: e.id,
-          image: e.imageSrc
+          image: e.imageSrc,
         }));
         setSkills([...skillsArray]);
       } catch (error) {
@@ -112,6 +127,18 @@ function App() {
         setActiveSkill(id);
       }
     }
+
+    if (type === "complexity") {
+      const complexityId = Number(id);
+
+      if (activeComplexity === complexityId) {
+        setComplexity("ALL");
+        setActiveComplexity(null);
+      } else {
+        setComplexity(complexityId);
+        setActiveComplexity(complexityId);
+      }
+    }
   }
 
   return (
@@ -141,6 +168,8 @@ function App() {
                 toggleOpenFilterBar={toggleOpenFilterBar}
                 keywords={keywords}
                 setKeywords={setKeywords}
+                complexity={complexity}
+                activeComplexity={activeComplexity}
               />
             </div>
           </div>

@@ -21,7 +21,7 @@ function Category({ title, content, handleFilter, type, activeItems }) {
                   : styles.categoryItem
               }
               onClick={() =>
-                handleFilter(type, item.id ?? index, item.title ?? item)
+                handleFilter(type, item.id ?? item, item.title ?? item)
               }
             >
               {/* Не понял почему изоображение не грузится хотя URL вроде правильный */}
