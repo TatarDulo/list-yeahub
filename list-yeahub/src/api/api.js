@@ -3,7 +3,7 @@ import axios from "axios";
 const BASE_URL = import.meta.env.VITE_YEAHUB_BASE_API_URL;
 const API_KEY = import.meta.env.VITE_YEAHUB_API_KEY;
 
-export const getQuestionsInfo = async ({page_number = 1, page_size = 10, specializationId, skills, complexity, rate, keywords}) => {
+export const getQuestionsInfo = async ({page_number = 1, page_size = 10, specializationId, skills, complexity, rating, keywords}) => {
   try {
     const response = await axios.get(
       `${BASE_URL}questions/public-questions`,
@@ -14,7 +14,7 @@ export const getQuestionsInfo = async ({page_number = 1, page_size = 10, special
           specializationId,
           skills,
           complexity,
-          rate,
+          rate: rating,
           title: keywords
         },
         headers: {

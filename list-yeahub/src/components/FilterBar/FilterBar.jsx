@@ -12,10 +12,10 @@ function FilterBar({
   toggleOpenFilterBar,
   keywords,
   setKeywords,
-  activeComplexity
+  activeComplexity,
+  rating,
+  activeRating,
 }) {
-  
-
   return (
     <section
       className={
@@ -25,7 +25,10 @@ function FilterBar({
       }
     >
       <div className={styles.filterMobile}>
-        <button className={styles.filterBarClose} onClick={() => toggleOpenFilterBar()}>
+        <button
+          className={styles.filterBarClose}
+          onClick={() => toggleOpenFilterBar()}
+        >
           <svg
             width="20"
             height="20"
@@ -83,18 +86,18 @@ function FilterBar({
 
       <Category
         title="Рейтинг"
-        content={["1-3", "4-6", "7-8", "9-10"]}
+        content={rating}
         handleFilter={handleFilter}
-        type="rate"
-        activeItems={activeSkill}
+        type="rating"
+        activeItems={activeRating}
       />
 
       <Category
-        title="Рейтинг"
+        title="Статус"
         content={["Изученные", "Не изученные", "Все"]}
         handleFilter={handleFilter}
         type="rate"
-        activeItems={activeSkill}
+        activeItems={activeRating}
       />
     </section>
   );

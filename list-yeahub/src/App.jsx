@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { getQuestionsInfo, getSkills, getSpecializations } from "./api/api";
 import useToggle from "./hooks/useToggle";
 import useDebouce from "./hooks/useDebouce";
+import { rating } from "./data/rating";
 
 function App() {
   const [loading, setLoading] = useState(false);
@@ -26,6 +27,8 @@ function App() {
   const [openFilterBar, toggleOpenFilterBar] = useToggle(false);
   const [keywords, setKeywords] = useState("");
   const [complexity, setComplexity] = useState("ALL");
+  const [currentRating, setCurrentRating] = useState("ALL");
+  const [activeRating, setActiveRating] = useState(null);
   const [activeComplexity, setActiveComplexity] = useState(null);
   const debouncedKeywords = useDebouce(keywords, 1200);
 
@@ -41,6 +44,7 @@ function App() {
           skills: selectedSkill === "ALL" ? null : selectedSkill,
           keywords: debouncedKeywords,
           complexity: complexity === "ALL" ? null : complexity,
+          rating: currentRating === "ALL" ? null : currentRating,
         });
         // ложим список вопрсов в setQuestions и устанавливаем максимальное кол-во page
         const total = response.total;
@@ -61,6 +65,7 @@ function App() {
     selectedSkill,
     debouncedKeywords,
     complexity,
+    currentRating
   ]);
 
   useEffect(() => {
@@ -105,7 +110,7 @@ function App() {
   }, [selectedSpecializations]);
 
   // функция отвечающая за установку значений при клике на категорию
-  function handleFilter(type, id, title) {
+  function handleFilter(type, id, title, item) {
     if (type === "specialization") {
       if (activeSpecializations === id) {
         setSelectedSpecializations("BASE"); // по умолчанию стоит ID 11 React Frontend Developer
@@ -139,7 +144,21 @@ function App() {
         setActiveComplexity(complexityId);
       }
     }
+
+    if (type === "rating") {
+      const ratingId = Number(id);
+
+      if (activeRating === ratingId) {
+        setCurrentRating("ALL");
+        setActiveRating(null);
+      } else {
+        setCurrentRating(item.value);
+        setActiveRating(ratingId);
+        console.log(currentRating)
+      }
+    }
   }
+
 
   return (
     <div className="content">
@@ -170,6 +189,8 @@ function App() {
                 setKeywords={setKeywords}
                 complexity={complexity}
                 activeComplexity={activeComplexity}
+                rating={rating}
+                activeRating={activeRating}
               />
             </div>
           </div>
